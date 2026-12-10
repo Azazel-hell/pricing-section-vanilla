@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тарифи сервісу — Старт, Оптимальний, Бізнес</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="pricing" aria-labelledby="pricing-heading">
+      <div class="pricing__container">
+        <header class="pricing__header">
+          <p class="pricing__eyebrow">Прозорі умови</p>
+          <h1 id="pricing-heading" class="pricing__title">
+            Виберіть тариф для вашого проекту
+          </h1>
+          <p class="pricing__subtitle">
+            Почніть з базового набору інструментів і переходьте на старший план
+            у будь-який момент без втрати даних.
+          </p>
+
+          <!-- Переключатель периода оплаты: Місяць / Рік -->
+          <div class="billing-toggle" role="group" aria-label="Период оплаты">
+            <button
+              type="button"
+              class="billing-toggle__btn is-active"
+              data-billing="month"
+              aria-pressed="true"
+            >
+              Місяць
+            </button>
+            <button
+              type="button"
+              class="billing-toggle__btn"
+              data-billing="year"
+              aria-pressed="false"
+            >
+              Рік
+              <span class="billing-toggle__discount">знижка 20%</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Сетка из 3 тарифов -->
+        <div class="pricing__grid">
+          <!-- Тариф 1: Старт -->
+          <article class="plan-card" data-plan-id="start">
+            <div class="plan-card__head">
+              <h2 class="plan-card__name">Старт</h2>
+              <p class="plan-card__desc">
+                Для особистих проектів, тестів та запуску першої ідеї.
+              </p>
+            </div>
+
+            <div class="plan-card__price-box">
+              <div class="plan-card__price-row">
+                <span class="plan-card__amount" data-price-value>490</span>
+                <span class="plan-card__currency">грн / міс</span>
+              </div>
+              <p class="plan-card__billing-note" data-billing-note>
+                Оплата помісячно
+              </p>
+            </div>
+
+            <ul class="plan-card__features">
+              <li class="plan-card__feature">
+                <svg class="plan-card__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>До 3 активних проектів</span>
+              </li>
+              <li class="plan-card__feature">
+                <svg class="plan-card__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>5 ГБ хмарного сховища</span>
+              </li>
+              <li class="plan-card__feature">
+                <svg class="plan-card__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Базова аналітика відвідувань</span>
+              </li>
+              <li class="plan-card__feature">
+                <svg class="plan-card__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Підтримка електронною поштою</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="plan-card__cta"
+              data-select-plan="start"
+            >
+              Обрати
+            </button>
+          </article>
+
+          <!-- Тариф 2: Оптимальный (визуально выделен) -->
+          <article class="plan-card plan-card--featured" data-plan-id="optimal">
+            <span class="plan-card__badge">Популярний</span>
+
+            <div class="plan-card__head">
+              <h2 class="plan-card__name">Оптимальний</h2>
+              <p class="plan-card__desc">
+                Для початку роботи з командою та комерційними проектами з регулярним трафіком.
+              </p>
+            </div>
+
+            <div class="plan-card__price-box">
+              <div class="plan-card__price-row">
+                <span class="plan-card__amount" data-price-value>1 290</span>
+                <span class="plan-card__currency">грн / міс</span>
+              </div>
+              <p class="plan-card__billing-note" data-billing-note>
+                Оплата помісячно
+              </p>
+            </div>
+
+            <ul class="plan-card__features">
+              <li class="plan-card__feature">
+                <svg class="plan-card__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>До 15 активних проектів</span>
+              </li>
+              <li class="plan-card__feature">
+                <svg class="plan-card__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>50 ГБ швидкого SSD-сховища</span>
+              </li>
+              <li class="plan-card__feature">
+                <svg class="plan-card__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Підключення свого домена та SSL</span>
+              </li>
+              <li class="plan-card__feature">
+                <svg class="plan-card__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Пріоритетний чат з підтримкою</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="plan-card__cta plan-card__cta--primary"
+              data-select-plan="optimal"
+            >
+              Обрати
+            </button>
+          </article>
+
+          <!-- Тариф 3: Бизнес -->
+          <article class="plan-card" data-plan-id="business">
+            <div class="plan-card__head">
+              <h2 class="plan-card__name">Бізнес</h2>
+              <p class="plan-card__desc">
+                Для агентств та компаній з високими навантаженнями та ролями доступу.
+              </p>
+            </div>
+
+            <div class="plan-card__price-box">
+              <div class="plan-card__price-row">
+                <span class="plan-card__amount" data-price-value>2 990</span>
+                <span class="plan-card__currency">грн / міс</span>
+              </div>
+              <p class="plan-card__billing-note" data-billing-note>
+                Оплата помісячно
+              </p>
+            </div>
+
+            <ul class="plan-card__features">
+              <li class="plan-card__feature">
+                <svg class="plan-card__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Безлімітне число проектів</span>
+              </li>
+              <li class="plan-card__feature">
+                <svg class="plan-card__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>250 ГБ і щоденні резервні копії</span>
+              </li>
+              <li class="plan-card__feature">
+                <svg class="plan-card__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Командні ролі та API-доступ</span>
+              </li>
+              <li class="plan-card__feature">
+                <svg class="plan-card__check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10.5L8.2 14.2L15.5 6.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Персональний менеджер та SLA</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="plan-card__cta"
+              data-select-plan="business"
+            >
+              Обрати
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модальное окно оформления заявки -->
+  <div
+    class="modal"
+    id="order-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="document">
+      <button
+        type="button"
+        class="modal__close"
+        data-modal-close
+        aria-label="Закрити вікно"
+      >
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div id="modal-form-view">
+        <p class="modal__kicker">Оформлення заявки</p>
+        <h2 id="modal-title" class="modal__title">
+          Тариф «<span id="modal-plan-name">Оптимальний</span>»
+        </h2>
+
+        <div class="modal__summary">
+          <div class="modal__summary-row">
+            <span class="modal__summary-label">Період оплати</span>
+            <span class="modal__summary-value" id="modal-billing-label">Помісячно</span>
+          </div>
+          <div class="modal__summary-row">
+            <span class="modal__summary-label">Сума</span>
+            <span class="modal__summary-total" id="modal-total-amount">1 290 грн</span>
+          </div>
+        </div>
+
+        <form id="order-form" class="modal__form" novalidate>
+          <div class="modal__field">
+            <label for="contact-input" class="modal__label">
+              Email або номер телефону для зв'язку
+            </label>
+            <input
+              id="contact-input"
+              name="contact"
+              type="text"
+              class="modal__input"
+              placeholder="name@example.com або +380 123 456 789"
+              autocomplete="email"
+              required
+            />
+            <p class="modal__error" id="contact-error" hidden></p>
+          </div>
+
+          <button type="submit" class="modal__submit">
+            Відправити заявку
+          </button>
+        </form>
+      </div>
+
+      <div id="modal-success-view" class="modal__success" hidden>
+        <div class="modal__success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h2 class="modal__title">Заявка прийнята</h2>
+        <p class="modal__success-text" id="modal-success-details"></p>
+        <button type="button" class="modal__submit" data-modal-close>
+          Готово
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

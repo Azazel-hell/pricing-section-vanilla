@@ -1,0 +1,519 @@
+:root {
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-border: #e2e8f0;
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e40af;
+  --color-accent-soft: #eff6ff;
+  --color-success: #047857;
+  --color-danger: #dc2626;
+  --radius-card: 16px;
+  --radius-btn: 10px;
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-featured: 0 18px 38px -14px rgba(29, 78, 216, 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+.pricing {
+  padding: 40px 16px 56px;
+}
+
+.pricing__container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.pricing__header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 36px;
+}
+
+.pricing__eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.pricing__title {
+  margin: 0 0 12px;
+  font-size: clamp(1.625rem, 3.6vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.pricing__subtitle {
+  margin: 0 0 24px;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+/* Переключатель Месяц / Год */
+.billing-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background-color: #e2e8f0;
+  border-radius: 12px;
+  max-width: 100%;
+}
+
+.billing-toggle__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.billing-toggle__btn.is-active {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.billing-toggle__btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.billing-toggle__discount {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+/* Адаптивная сетка тарифов (Mobile-First от 320px) */
+.pricing__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px 20px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plan-card--featured {
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--shadow-featured);
+}
+
+.plan-card__badge {
+  position: absolute;
+  top: -13px;
+  left: 20px;
+  padding: 4px 12px;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 6px;
+  letter-spacing: 0.01em;
+}
+
+.plan-card__head {
+  margin-bottom: 20px;
+}
+
+.plan-card__name {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.plan-card__desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  min-height: 42px;
+}
+
+.plan-card__price-box {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.plan-card__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.plan-card__amount {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.plan-card__currency {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.plan-card__billing-note {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-card__billing-note.is-yearly {
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+.plan-card__features {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.plan-card__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+}
+
+.plan-card__check {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-accent);
+}
+
+.plan-card__cta {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-btn);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.plan-card__cta:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.plan-card__cta--primary {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.plan-card__cta--primary:hover {
+  border-color: var(--color-accent-hover);
+  background-color: var(--color-accent-hover);
+}
+
+.plan-card__cta:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Планшет: 2 колонки, карточка "Бизнес" аккуратно занимает ширину или выравнивается */
+@media (min-width: 680px) {
+  .pricing {
+    padding: 56px 24px 72px;
+  }
+
+  .plan-card {
+    padding: 28px 24px;
+  }
+
+  .pricing__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .plan-card[data-plan-id="business"] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Десктоп: ровно 3 колонки в ряд */
+@media (min-width: 1024px) {
+  .pricing__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .plan-card[data-plan-id="business"] {
+    grid-column: auto;
+  }
+
+  .plan-card--featured {
+    transform: translateY(-6px);
+  }
+}
+
+/* Модальное окно */
+.modal[hidden] {
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.52);
+}
+
+.modal__dialog {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  background-color: var(--color-surface);
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.24);
+}
+
+.modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.modal__close:hover {
+  background-color: #f1f5f9;
+  color: var(--color-text);
+}
+
+.modal__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.modal__kicker {
+  margin: 0 0 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.modal__title {
+  margin: 0 0 18px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  padding-right: 32px;
+}
+
+.modal__summary {
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal__summary-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.875rem;
+}
+
+.modal__summary-label {
+  color: var(--color-text-muted);
+}
+
+.modal__summary-value {
+  font-weight: 600;
+}
+
+.modal__summary-total {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.modal__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+}
+
+.modal__input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -1px;
+  border-color: var(--color-accent);
+}
+
+.modal__input.is-invalid {
+  border-color: var(--color-danger);
+}
+
+.modal__error {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-danger);
+}
+
+.modal__submit {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: var(--radius-btn);
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.modal__submit:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.modal__success {
+  text-align: center;
+  padding-top: 8px;
+}
+
+.modal__success[hidden],
+#modal-form-view[hidden] {
+  display: none;
+}
+
+.modal__success-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background-color: #ecfdf5;
+  color: var(--color-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal__success-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.modal__success-text {
+  margin: 0 0 20px;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
